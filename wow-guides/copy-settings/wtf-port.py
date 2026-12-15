@@ -14,7 +14,7 @@ Example (macOS; on Windows use py instead of python3 and C:\\... paths):
     --src "/Applications/World of Warcraft/_anniversary_/WTF" \\
     --dst "/Applications/World of Warcraft/_classic_era_ptr_/WTF" \\
     --src-account MYACCOUNT --dst-account "123456789#2" \\
-    --src-realm "Firemaw" --dst-realm "Classic Anniversary PTR Realm" \\
+    --src-realm "Thunderstrike" --dst-realm "Classic Anniversary PTR Realm" \\
     --char "Mychar=Mychar,Mychars" \\
     --skip TradeSkillMaster --config
 

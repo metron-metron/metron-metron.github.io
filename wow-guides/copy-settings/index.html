@@ -220,7 +220,7 @@ SET synchronizeChatFrames "0"</code></pre>
     <li>Checks every folder exists (it refuses to run if a target character hasn't logged in once) and copies the target <code>WTF</code> to <code>WTF-backup-&lt;date&gt;</code>.</li>
     <li>Account <code>SavedVariables</code>: for each addon that is turned on for one of your characters (plus Blizzard's own), copies the file and
       <ul>
-        <li>renames the realm everywhere: <code>Mychar - Firemaw</code> → <code>Mychar - Some PTR Realm</code>. Some addons write the realm without spaces (<code>Mychar-SomePTRRealm</code>: Baganator, Syndicator, Gargul, RCLootCouncil); the script sees which form the target's own file uses and writes that;</li>
+        <li>renames the realm everywhere: <code>Mychar - Thunderstrike</code> → <code>Mychar - Some PTR Realm</code>. Some addons write the realm without spaces (<code>Mychar-SomePTRRealm</code>: Baganator, Syndicator, Gargul, RCLootCouncil); the script sees which form the target's own file uses and writes that;</li>
         <li>optionally replaces character GUIDs (<code>Player-1111-0AAAAAAA</code>), which some addons use as keys;</li>
         <li>for every extra target character, adds a copy of each entry that belongs to the source character (same profile, same data).</li>
       </ul></li>
@@ -254,7 +254,7 @@ py wtf-port.py `
   --src "C:\Program Files (x86)\World of Warcraft\_anniversary_\WTF" `
   --dst "C:\Program Files (x86)\World of Warcraft\_classic_era_ptr_\WTF" `
   --src-account MYACCOUNT --dst-account "123456789#2" `
-  --src-realm "Firemaw" --dst-realm "Classic Anniversary PTR Realm" `
+  --src-realm "Thunderstrike" --dst-realm "Classic Anniversary PTR Realm" `
   --char "Mychar=Mychar,Mychars" --char "Myalt" `
   --skip TradeSkillMaster --config --dry-run</code></pre>
 <pre class="mac"><code>cd ~/Downloads
@@ -262,7 +262,7 @@ python3 wtf-port.py \
   --src "/Applications/World of Warcraft/_anniversary_/WTF" \
   --dst "/Applications/World of Warcraft/_classic_era_ptr_/WTF" \
   --src-account MYACCOUNT --dst-account "123456789#2" \
-  --src-realm "Firemaw" --dst-realm "Classic Anniversary PTR Realm" \
+  --src-realm "Thunderstrike" --dst-realm "Classic Anniversary PTR Realm" \
   --char "Mychar=Mychar,Mychars" --char "Myalt" \
   --skip TradeSkillMaster --config --dry-run</code></pre>
   <p>Read the list it prints. If it looks right, run the same command <b>without</b> <code>--dry-run</code>. <span class="win">If Windows refuses to write into <code>Program Files</code>, start PowerShell with “Run as administrator”.</span></p>
