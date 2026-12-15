@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copy your WoW settings to another client</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --link: #6d28d9;
+            --panel: #f5f5f4; --code: #f0efed; --warn: #92400e; --warnbg: #fef3c7; --ok: #166534; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --link: #c4b5fd;
+            --panel: #292524; --code: #0c0a09; --warn: #fcd34d; --warnbg: #422006; --ok: #86efac; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, sans-serif; }
+    main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1rem 5rem; }
+    a { color: var(--link); }
+    h1 { font-size: 1.7rem; line-height: 1.25; margin: .5rem 0 .5rem; }
+    h2 { font-size: 1.35rem; margin: 3rem 0 .25rem; padding-top: 1rem; border-top: 2px solid var(--line); }
+    h3 { font-size: 1.05rem; margin: 2rem 0 .25rem; }
+    .lead { color: var(--muted); margin: 0 0 1.25rem; }
+    .back { font-size: .9rem; text-decoration: none; }
+    code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code); padding: .1em .3em; border-radius: 4px; word-break: break-word; }
+    pre { position: relative; background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; margin: .5rem 0 1rem; }
+    pre code { background: none; padding: 0; font-size: .85rem; word-break: normal; white-space: pre; }
+    button.copy { position: absolute; top: .4rem; right: .4rem; font: 12px system-ui, sans-serif; padding: .2rem .55rem; border: 1px solid var(--line);
+                  border-radius: 5px; background: var(--bg); color: var(--fg); cursor: pointer; }
+    button.copy:hover { border-color: var(--link); }
+    ol, ul { padding-left: 1.4rem; }
+    li { margin: .35rem 0; }
+    table { border-collapse: collapse; width: 100%; margin: .75rem 0 1rem; font-size: .93rem; }
+    th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: .45rem .5rem .45rem 0; }
+    th { font-weight: 600; }
+    .note { background: var(--panel); border-left: 3px solid var(--link); padding: .6rem .9rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+    .warn { background: var(--warnbg); border-left: 3px solid var(--warn); padding: .6rem .9rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+    .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; margin: 1.5rem 0; }
+    .levels a { display: block; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--fg); background: var(--panel); }
+    .levels a:hover { border-color: var(--link); }
+    .levels b { display: block; color: var(--link); }
+    .levels span { font-size: .9rem; color: var(--muted); }
+    .tag { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+    .os { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: .6rem 0; border-bottom: 1px solid var(--line); display: flex; gap: .5rem; align-items: center; font-size: .95rem; }
+    .os label { padding: .25rem .8rem; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+    .os input { position: absolute; opacity: 0; }
+    .os input:checked + label { background: var(--link); border-color: var(--link); color: var(--bg); }
+    .os input:focus-visible + label { outline: 2px solid var(--link); outline-offset: 2px; }
+    body:has(#os-mac:checked) .win { display: none; }
+    body:has(#os-win:checked) .mac { display: none; }
+    details { border: 1px solid var(--line); border-radius: 8px; padding: .5rem .9rem; margin: .75rem 0; }
+    details > summary { cursor: pointer; font-weight: 600; }
+    details[open] > summary { margin-bottom: .5rem; }
+    .ok { color: var(--ok); font-weight: 600; }
+    footer { margin-top: 4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Guides</a>
+  <h1>Copy your WoW settings to another client</h1>
+  <p class="lead">Move your addons, addon profiles, keybindings, macros, chat windows and action bars from one World of Warcraft installation to another. The usual case: your character was copied to the <b>PTR</b> and you want it to play exactly like on live. It also works for a second copy of the same character.</p>
+
+  <div class="os" role="radiogroup" aria-label="Operating system">
+    <span>I use:</span>
+    <input type="radio" name="os" id="os-win" checked><label for="os-win">Windows</label>
+    <input type="radio" name="os" id="os-mac"><label for="os-mac">macOS</label>
+  </div>
+
+  <div class="levels">
+    <a href="#beginner"><span class="tag">Level 1</span><b>Beginner</b><span>Drag and drop folders, pick profiles in game. About 15 minutes.</span></a>
+    <a href="#copypaste"><span class="tag">Level 2</span><b>Copy &amp; paste</b><span>Action bars, Edit Mode layout, WeakAuras, a second character copy.</span></a>
+    <a href="#expert"><span class="tag">Level 3</span><b>Expert</b><span>One script that renames realm and characters inside every addon's saved data.</span></a>
+  </div>
+
+  <h2 id="basics">Before you start: where things are</h2>
+
+  <h3>1. Find your game folder</h3>
+  <p>In the Battle.net app, select the game, click the gear icon next to <b>Play</b> and choose <b class="win">Show in Explorer</b><b class="mac">Show in Finder</b>. The default place is:</p>
+  <pre class="win"><code>C:\Program Files (x86)\World of Warcraft\</code></pre>
+  <pre class="mac"><code>/Applications/World of Warcraft/</code></pre>
+  <p>Every game version has its own folder in there. The one you copy <b>from</b> is the <i>source</i>, the one you copy <b>to</b> is the <i>target</i>.</p>
+  <table>
+    <tr><th>Folder</th><th>Game</th></tr>
+    <tr><td><code>_retail_</code> / <code>_ptr_</code></td><td>Retail (the current expansion) and its PTR</td></tr>
+    <tr><td><code>_classic_</code> / <code>_classic_ptr_</code></td><td>Progression Classic and its PTR</td></tr>
+    <tr><td><code>_classic_era_</code></td><td>Classic Era</td></tr>
+    <tr><td><code>_anniversary_</code></td><td>Anniversary realms (TBC Anniversary)</td></tr>
+    <tr><td><code>_classic_era_ptr_</code></td><td>Classic PTR — also used by the <b>Anniversary PTR</b></td></tr>
+  </table>
+  <p>Not sure which folder is which? Each one has a small file <code>.flavor.info</code> that names the game<span class="mac"> (in Finder press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> to show hidden files)</span><span class="win"> (in Explorer: View → Show → Hidden items)</span>.</p>
+
+  <h3>2. What lives where</h3>
+  <p>Inside a game folder, <code>Interface\AddOns</code> holds the addons and <code>WTF</code> holds the settings:</p>
+<pre class="win"><code>_anniversary_\
+  Interface\AddOns\                 ← the addons themselves
+  WTF\Config.wtf                    ← graphics, sound, UI scale
+  WTF\Account\&lt;ACCOUNT&gt;\            ← one folder per WoW account
+      SavedVariables\               ← addon settings for the whole account
+      bindings-cache.wtf            ← keybindings
+      macros-cache.txt              ← general macros
+      &lt;Realm&gt;\&lt;Character&gt;\          ← one folder per character
+          SavedVariables\           ← addon settings for this character
+          AddOns.txt                ← which addons are turned on
+          macros-cache.txt          ← character macros
+          chat-cache.txt            ← chat windows and tabs
+          config-cache.wtf          ← character options (camera, nameplates…)
+          layout-local.txt          ← moved frames</code></pre>
+<pre class="mac"><code>_anniversary_/
+  Interface/AddOns/                 ← the addons themselves
+  WTF/Config.wtf                    ← graphics, sound, UI scale
+  WTF/Account/&lt;ACCOUNT&gt;/            ← one folder per WoW account
+      SavedVariables/               ← addon settings for the whole account
+      bindings-cache.wtf            ← keybindings
+      macros-cache.txt              ← general macros
+      &lt;Realm&gt;/&lt;Character&gt;/          ← one folder per character
+          SavedVariables/           ← addon settings for this character
+          AddOns.txt                ← which addons are turned on
+          macros-cache.txt          ← character macros
+          chat-cache.txt            ← chat windows and tabs
+          config-cache.wtf          ← character options (camera, nameplates…)
+          layout-local.txt          ← moved frames</code></pre>
+  <div class="note"><b>The account folder name is usually different on the target.</b> On live it is often your account name (e.g. <code>MYACCOUNT</code>); on a PTR it is a number like <code>123456789#2</code>. The realm folder differs too (the PTR has its own realm). That's why you copy the <i>contents</i> of folders, not the folders themselves.</div>
+
+  <h3>3. What can't be copied as files</h3>
+  <ul>
+    <li><b>Action bars</b> (what is on each button) are stored on Blizzard's server — Bartender, Dominos and ElvUI only draw the bars. A copied character often arrives with empty bars. → <a href="#actionbars">Level 2: action bars</a></li>
+    <li><b>Edit Mode layouts</b> (chat window size and position, Blizzard frames) get replaced by the server's copy when you log in. → <a href="#editmode">Level 2: Edit Mode</a></li>
+    <li>Talents, gear, bags, spells: come with the character copy itself.</li>
+  </ul>
+
+  <h3>Three rules</h3>
+  <ol>
+    <li><b>Close both games</b> before copying anything. A running game overwrites its settings when you log out.</li>
+    <li><b>Log in once on the target</b> with every character you want to set up, then log out and close the game. That creates the folders you copy into.</li>
+    <li><b>Make a backup</b> of the target's <code>WTF</code> folder: copy it and name the copy <code>WTF-backup</code>. To undo everything, delete <code>WTF</code> and rename <code>WTF-backup</code> back to <code>WTF</code>.</li>
+  </ol>
+
+  <!-- ============================================================ LEVEL 1 -->
+  <h2 id="beginner"><span class="tag">Level 1</span><br>Beginner: drag and drop</h2>
+  <p class="lead">No typing except five lines you copy. Works for every addon; some addon profiles need one click in game afterwards.</p>
+
+  <ol>
+    <li><b>Close both games.</b> Log in once on the target with each character, log out, close it.</li>
+    <li><b>Backup:</b> in the target game folder, copy <code>WTF</code> and paste it next to it as <code>WTF-backup</code>.</li>
+    <li><b>Addons:</b> open the source <code>Interface/AddOns</code>, select everything (<kbd class="win">Ctrl</kbd><kbd class="mac">Cmd</kbd>+<kbd>A</kbd>), copy, open the target <code>Interface/AddOns</code>, paste. Choose <b class="win">Replace the files in the destination</b><b class="mac">Replace</b> when asked.
+      <span class="mac">Tip: Finder's “Replace” replaces whole folders, which is what you want for addons.</span></li>
+    <li><b>Account settings:</b> open the source <code>WTF/Account/&lt;ACCOUNT&gt;/SavedVariables</code>, select all, copy, and paste into the target <code>WTF/Account/&lt;ACCOUNT&gt;/SavedVariables</code>. Replace.</li>
+    <li><b>Keybindings and general macros:</b> copy <code>bindings-cache.wtf</code> and <code>macros-cache.txt</code> from the source account folder into the target account folder. Replace.</li>
+    <li><b>Character:</b> open the source <code>WTF/Account/&lt;ACCOUNT&gt;/&lt;Realm&gt;/&lt;Character&gt;</code>, select all, copy, and paste into the target's <code>…/&lt;Target realm&gt;/&lt;Character&gt;</code>. Replace. Repeat for each character.</li>
+    <li><b>Keep the server from overwriting it:</b> open the target <code>WTF/Config.wtf</code> in <span class="win">Notepad</span><span class="mac">TextEdit (Format → Make Plain Text)</span>, paste these lines at the end, save:
+<pre><code>SET synchronizeSettings "0"
+SET synchronizeConfig "0"
+SET synchronizeBindings "0"
+SET synchronizeMacros "0"
+SET synchronizeChatFrames "0"</code></pre>
+      They tell the game to use the files on your computer for options, keybindings, macros and chat instead of the copy stored on the server.</li>
+    <li><b>Start the target game</b> and log in. On the character screen, click <b>AddOns</b> and check that the addons you expect are ticked.</li>
+    <li><b>Pick your profiles</b> (only if an addon looks “fresh”): many addons name your profile after the character <i>and realm</i>, and the realm is different now. Your old profile is still there — select it:
+      <ul>
+        <li>Open the addon's options (e.g. <code>/bt</code> for Bartender4, <code>/details options</code>, <code>/plater</code>, <code>/suf</code>, <code>/prat</code>), go to <b>Profiles</b>.</li>
+        <li>Under <b>Existing Profiles</b> choose <code>&lt;Character&gt; - &lt;Old realm&gt;</code> (or <b>Copy From</b> it).</li>
+        <li>If you used the profile <code>Default</code> on live, there's nothing to do.</li>
+      </ul></li>
+    <li><b>Action bars empty?</b> Either drag your spells back from the spellbook, or use <a href="#actionbars">ActionBarCopy</a> (Level 2, five minutes).</li>
+  </ol>
+  <div class="note"><span class="ok">Result:</span> addons, their settings, keybindings, macros, chat windows, camera and nameplate options. Still missing after Level 1: action bar contents and the Edit Mode layout (chat window size) — both in Level 2.</div>
+
+  <!-- ============================================================ LEVEL 2 -->
+  <h2 id="copypaste"><span class="tag">Level 2</span><br>Copy &amp; paste: the things files can't move</h2>
+  <p class="lead">Do Level 1 first. Each part below stands alone.</p>
+
+  <h3 id="actionbars">Action bars with ActionBarCopy</h3>
+  <p>A tiny addon that writes down what is on every action button (slots 1–180: spells, macros, items) and puts it back on the other client.</p>
+  <ol>
+    <li>Download <a href="ActionBarCopy.zip" download>ActionBarCopy.zip</a> and unzip it into <b>both</b> clients' <code>Interface/AddOns</code>, so you have <code>Interface/AddOns/ActionBarCopy/ActionBarCopy.toc</code> and <code>…/ActionBarCopy.lua</code>.
+      <details><summary>Or create the two files by hand</summary>
+        <p>Make a folder <code>ActionBarCopy</code> in <code>Interface/AddOns</code> and save these two files in it (plain text). The <code>## Interface</code> number is for TBC Anniversary; for another game use the number its other addons have, or tick “Load out of date AddOns”.</p>
+        <p><code>ActionBarCopy.toc</code> — <a href="ActionBarCopy/ActionBarCopy.toc">open</a></p>
+        <pre><code data-src="ActionBarCopy/ActionBarCopy.toc">Loading…</code></pre>
+        <p><code>ActionBarCopy.lua</code> — <a href="ActionBarCopy/ActionBarCopy.lua">open</a></p>
+        <pre><code data-src="ActionBarCopy/ActionBarCopy.lua">Loading…</code></pre>
+      </details></li>
+    <li><b>Source:</b> start the game, log in with the character, type <code>/abcopy save</code>. It answers “saved N slots”. Log out (that writes the file). Do this for each character.</li>
+    <li><b>Close both games.</b> Copy the file
+      <code class="win">WTF\Account\&lt;ACCOUNT&gt;\&lt;Realm&gt;\&lt;Character&gt;\SavedVariables\ActionBarCopy.lua</code><code class="mac">WTF/Account/&lt;ACCOUNT&gt;/&lt;Realm&gt;/&lt;Character&gt;/SavedVariables/ActionBarCopy.lua</code>
+      from the source into the same place on the target (target account and realm folder).</li>
+    <li><b>Target:</b> log in, out of combat type <code>/abcopy restore</code>. It reports e.g. <i>placed 78, emptied 1, failed 9</i> and lists the failures.</li>
+  </ol>
+  <ul>
+    <li><b>Items failed?</b> The game only puts an item on a button when you have it in your bags. ActionBarCopy remembers those buttons and fills them by itself as soon as the item lands in your bags.</li>
+    <li><b>Macros failed?</b> Copy your macros first (Level 1, step 5 and 6) — it finds macros by name.</li>
+    <li><code>/abcopy</code> alone shows what is saved.</li>
+  </ul>
+
+  <h3 id="editmode">Chat window size and frame positions (Edit Mode)</h3>
+  <ol>
+    <li><b>Source:</b> Esc → <b>Edit Mode</b>. In the layout dropdown at the top choose your layout, then <b>Share → Copy to Clipboard</b>. Paste it somewhere safe (a text file) — it's one long line of numbers.</li>
+    <li><b>Target:</b> Esc → <b>Edit Mode</b> → layout dropdown → <b>Import</b>. Paste and give it a name. Leave <b>Character Specific Layout</b> unticked so all your characters can use it (tick it for this character only). Click Import.</li>
+    <li>Select the imported layout in the dropdown and click <b>Save</b>. If it isn't character specific, your other characters just pick it from the dropdown.</li>
+  </ol>
+
+  <h3>WeakAuras and other addons with share strings</h3>
+  <ul>
+    <li>Level 1 already copies all your WeakAuras. To move only some: <code>/wa</code> → select the aura or group → <b>Export to string</b> → copy; on the target <b>Import</b> → paste.</li>
+    <li>Plater, ElvUI, Details, OPie and many others have their own <b>Import/Export</b> or <b>Profiles → Share</b>. Use those when you only want one addon, or when the target is a different account.</li>
+  </ul>
+
+  <h3 id="twin">A second copy of the same character</h3>
+  <p>Some PTRs let you copy a character twice (e.g. <code>Mychar</code> and <code>Mychars</code>). To make the second one behave the same:</p>
+  <ol>
+    <li>Level 1 step 6 again, pasting into the second character's folder. ActionBarCopy: copy the same <code>ActionBarCopy.lua</code> into the second character's <code>SavedVariables</code> too.</li>
+    <li>In game on the second character: pick the <b>same profiles</b> as Level 1 step 9.</li>
+    <li><b>WeakAuras limited to a character:</b> auras whose <b>Load → Player Name/Realm</b> is set only load for that name. Open them and add the second name, comma-separated: <code>Mychar, Mychars</code>.</li>
+    <li><b>OPie rings limited to a character:</b> a ring can only be limited to one character, but also to a class. In OPie's ring settings, make the ring available to your <b>class</b> instead of the one character.</li>
+  </ol>
+
+  <!-- ============================================================ LEVEL 3 -->
+  <h2 id="expert"><span class="tag">Level 3</span><br>Expert: the script</h2>
+  <p class="lead"><a href="wtf-port.py" download>wtf-port.py</a> does Level 1 completely, and instead of you picking profiles it renames the realm (and character, and GUIDs) inside every addon's saved data, so the target loads <i>your</i> profiles with no clicks. It can fill several target characters from one source. Then do <a href="#actionbars">ActionBarCopy</a> and <a href="#editmode">Edit Mode</a> from Level 2 — no file can move those.</p>
+
+  <h3>What it does</h3>
+  <ol>
+    <li>Checks every folder exists (it refuses to run if a target character hasn't logged in once) and copies the target <code>WTF</code> to <code>WTF-backup-&lt;date&gt;</code>.</li>
+    <li>Account <code>SavedVariables</code>: for each addon that is turned on for one of your characters (plus Blizzard's own), copies the file and
+      <ul>
+        <li>renames the realm everywhere: <code>Mychar - Firemaw</code> → <code>Mychar - Some PTR Realm</code>. Some addons write the realm without spaces (<code>Mychar-SomePTRRealm</code>: Baganator, Syndicator, Gargul, RCLootCouncil); the script sees which form the target's own file uses and writes that;</li>
+        <li>optionally replaces character GUIDs (<code>Player-1111-0AAAAAAA</code>), which some addons use as keys;</li>
+        <li>for every extra target character, adds a copy of each entry that belongs to the source character (same profile, same data).</li>
+      </ul></li>
+    <li>Copies keybindings, general macros, account options and the account Edit Mode file.</li>
+    <li>Per target character: chat, macros, options, frame positions, <code>AddOns.txt</code> (addons you <code>--skip</code> are turned off) and the character's <code>SavedVariables</code> (converted the same way).</li>
+    <li>Updates <code>cache.md5</code> (the game's record of those files) and turns settings sync off in <code>Config.wtf</code>. With <code>--config</code> it also copies your graphics, sound and UI scale, but never the lines that belong to the installation (portal, account, caches).</li>
+  </ol>
+  <p>Every file is copied byte for byte except the realm/character/GUID text it changes.</p>
+
+  <h3>1. Install Python 3</h3>
+  <p class="win">From <a href="https://www.python.org/downloads/">python.org</a> (tick “Add python.exe to PATH”). Check in PowerShell: <code>py --version</code></p>
+  <p class="mac">Open Terminal and type <code>python3 --version</code>. If macOS offers to install the developer tools, accept.</p>
+
+  <h3>2. Collect the names</h3>
+  <table>
+    <tr><th>Option</th><th>What</th><th>Where to see it</th></tr>
+    <tr><td><code>--src</code> / <code>--dst</code></td><td>the two <code>WTF</code> folders</td><td>game folder + <code>WTF</code></td></tr>
+    <tr><td><code>--src-account</code> / <code>--dst-account</code></td><td>account folder names</td><td>the folders in <code>WTF/Account</code></td></tr>
+    <tr><td><code>--src-realm</code> / <code>--dst-realm</code></td><td>realm folder names</td><td>the folders in the account folder</td></tr>
+    <tr><td><code>--char</code></td><td><code>Name</code>, or <code>Name=Target1,Target2</code></td><td>the character folders</td></tr>
+    <tr><td><code>--skip</code></td><td>addon to leave out and turn off (repeatable; also skips <code>Addon_*</code> modules)</td><td>e.g. <code>TradeSkillMaster</code></td></tr>
+    <tr><td><code>--config</code></td><td>also copy graphics, sound, UI scale</td><td></td></tr>
+    <tr><td><code>--dry-run</code></td><td>only show what it would do</td><td></td></tr>
+  </table>
+  <p><b>GUIDs (optional):</b> in game on each character type <code>/dump UnitGUID("player")</code>. Add them to <code>--char</code> with <code>@</code>: <code>"Mychar@Player-1111-0AAAAAAA=Mychar@Player-2222-0BBBBBBB,Mychars@Player-2222-0CCCCCCC"</code>. Without them everything works except data that addons key by GUID (some raid and loot addons), which rebuilds itself.</p>
+
+  <h3>3. Run it</h3>
+  <p>Close both games. Put <code>wtf-port.py</code> in your Downloads folder, then:</p>
+<pre class="win"><code>cd $HOME\Downloads
+py wtf-port.py `
+  --src "C:\Program Files (x86)\World of Warcraft\_anniversary_\WTF" `
+  --dst "C:\Program Files (x86)\World of Warcraft\_classic_era_ptr_\WTF" `
+  --src-account MYACCOUNT --dst-account "123456789#2" `
+  --src-realm "Firemaw" --dst-realm "Classic Anniversary PTR Realm" `
+  --char "Mychar=Mychar,Mychars" --char "Myalt" `
+  --skip TradeSkillMaster --config --dry-run</code></pre>
+<pre class="mac"><code>cd ~/Downloads
+python3 wtf-port.py \
+  --src "/Applications/World of Warcraft/_anniversary_/WTF" \
+  --dst "/Applications/World of Warcraft/_classic_era_ptr_/WTF" \
+  --src-account MYACCOUNT --dst-account "123456789#2" \
+  --src-realm "Firemaw" --dst-realm "Classic Anniversary PTR Realm" \
+  --char "Mychar=Mychar,Mychars" --char "Myalt" \
+  --skip TradeSkillMaster --config --dry-run</code></pre>
+  <p>Read the list it prints. If it looks right, run the same command <b>without</b> <code>--dry-run</code>. <span class="win">If Windows refuses to write into <code>Program Files</code>, start PowerShell with “Run as administrator”.</span></p>
+  <p>Then start the target game, check, and do <a href="#actionbars">ActionBarCopy</a> and <a href="#editmode">Edit Mode</a>. For a second character copy, also do the <a href="#twin">WeakAuras and OPie part</a>: names <i>inside</i> settings aren't changed.</p>
+
+  <h3>Details and traps</h3>
+  <details><summary>Why the server overwrites some files</summary>
+    <p>Options, keybindings, macros and chat are also stored on Blizzard's server. At login the game compares its files with the server's using <code>cache.md5</code> in each account and character folder: 24-byte records (16-byte MD5 of the file, 4-byte little-endian Unix time, 4 bytes padding) in a fixed order — account: config, bindings, macros, (3) tts, (5) edit mode; character: config, (2) macros, layout, chat, tts, (8) edit mode. The script writes records matching the copied files with the current time, and sets <code>synchronizeSettings</code>, <code>synchronizeConfig</code>, <code>synchronizeBindings</code>, <code>synchronizeMacros</code>, <code>synchronizeChatFrames</code> to 0. With that the copied files survived login; the Edit Mode files did not (no setting covers them), hence the share string.</p>
+  </details>
+  <details><summary>How addons name characters</summary>
+    <table>
+      <tr><th>Form</th><th>Used by (examples)</th></tr>
+      <tr><td><code>Name - Realm</code></td><td>every Ace3 addon's profiles (Bartender4, Details, Plater, Prat, ShadowedUnitFrames, Quartz, OmniCC, Nova*), AtlasLoot</td></tr>
+      <tr><td><code>Name-Realm</code></td><td>Attune, SexyMap, FojjiCore, OPie, Details</td></tr>
+      <tr><td><code>Name-RealmWithoutSpaces</code></td><td>Baganator, Syndicator, Gargul, RCLootCouncil</td></tr>
+      <tr><td><code>Name of Realm</code></td><td>HealBot</td></tr>
+      <tr><td><code>Name - Faction - Realm</code>, <code>c@Name - Realm@…</code></td><td>TradeSkillMaster</td></tr>
+      <tr><td><code>Player-&lt;server&gt;-&lt;id&gt;</code> (GUID)</td><td>Nova Raid Companion, Nova World Buffs, Gargul, Plater, FojjiCore (as <code>Name-Realm-&lt;id&gt;</code>)</td></tr>
+    </table>
+    <p>The script only copies entries whose key has the name <i>together with</i> the realm or the GUID. A key with only the name is left alone: a WeakAura called “Mana Mychar” is not a character entry, and copying it would create a duplicate aura with the same internal id.</p>
+  </details>
+  <details><summary>What it doesn't change</summary>
+    <ul>
+      <li>Names used as <i>values</i>: WeakAuras “Player Name/Realm” load options, OPie ring limits, Gargul/RCLootCouncil history. See <a href="#twin">second copy</a>.</li>
+      <li>TradeSkillMaster keeps sync data per account and realm; it's simplest to <code>--skip</code> it on a PTR.</li>
+      <li>Addons that are installed but turned off for all chosen characters: their files aren't copied.</li>
+    </ul>
+  </details>
+  <details><summary>Check the result yourself</summary>
+    <p>SavedVariables are Lua. If you have Lua installed, <code>luac -p &lt;file&gt;</code> checks a file; a broken file makes the addon start with its defaults. Restore from <code>WTF-backup-&lt;date&gt;</code> if anything looks wrong.</p>
+  </details>
+
+  <footer>
+    Tested in December 2026 from TBC Anniversary live to the Anniversary PTR, on macOS. The Windows paths and commands follow Blizzard's defaults and haven't been run on Windows. Not affiliated with Blizzard Entertainment.
+  </footer>
+</main>
+<script>
+  // default OS from the browser, copy buttons, inline addon sources
+  if (/Mac/.test(navigator.platform || navigator.userAgent)) document.getElementById("os-mac").checked = true;
+  document.querySelectorAll("code[data-src]").forEach(c => {
+    fetch(c.dataset.src).then(r => r.ok ? r.text() : Promise.reject()).then(t => { c.textContent = t; })
+      .catch(() => { c.textContent = "Couldn't load — use the link above."; });
+  });
+  document.querySelectorAll("pre").forEach(pre => {
+    const b = document.createElement("button");
+    b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+    b.addEventListener("click", () => {
+      navigator.clipboard.writeText(pre.querySelector("code").textContent).then(() => {
+        b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 1500);
+      });
+    });
+    pre.appendChild(b);
+  });
+</script>
+</body>
+</html>

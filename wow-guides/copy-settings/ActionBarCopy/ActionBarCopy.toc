@@ -1,0 +1,8 @@
+## Interface: 20506
+## Title: ActionBarCopy
+## Notes: Saves a character's action slots (/abcopy save) and puts them back on another client (/abcopy restore).
+## Author: Metron
+## Version: 1.0
+## SavedVariablesPerCharacter: ActionBarCopyDB
+
+ActionBarCopy.lua
