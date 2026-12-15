@@ -42,8 +42,9 @@
     .os input { position: absolute; opacity: 0; }
     .os input:checked + label { background: var(--link); border-color: var(--link); color: var(--bg); }
     .os input:focus-visible + label { outline: 2px solid var(--link); outline-offset: 2px; }
-    body:has(#os-mac:checked) .win { display: none; }
-    body:has(#os-win:checked) .mac { display: none; }
+    body:has(#os-win:checked) [data-os]:not([data-os~="win"]),
+    body:has(#os-mac:checked) [data-os]:not([data-os~="mac"]),
+    body:has(#os-lin:checked) [data-os]:not([data-os~="lin"]) { display: none; }
     details { border: 1px solid var(--line); border-radius: 8px; padding: .5rem .9rem; margin: .75rem 0; }
     details > summary { cursor: pointer; font-weight: 600; }
     details[open] > summary { margin-bottom: .5rem; }
@@ -61,6 +62,7 @@
     <span>I use:</span>
     <input type="radio" name="os" id="os-win" checked><label for="os-win">Windows</label>
     <input type="radio" name="os" id="os-mac"><label for="os-mac">macOS</label>
+    <input type="radio" name="os" id="os-lin"><label for="os-lin">Linux</label>
   </div>
 
   <div class="levels">
@@ -75,9 +77,19 @@
   <h2 id="basics">Before you start: where things are</h2>
 
   <h3>1. Find your game folder</h3>
-  <p>In the Battle.net app, select the game, click the gear icon next to <b>Play</b> and choose <b class="win">Show in Explorer</b><b class="mac">Show in Finder</b>. The default place is:</p>
-  <pre class="win"><code>C:\Program Files (x86)\World of Warcraft\</code></pre>
-  <pre class="mac"><code>/Applications/World of Warcraft/</code></pre>
+  <p data-os="win mac">In the Battle.net app, select the game, click the gear icon next to <b>Play</b> and choose <b data-os="win">Show in Explorer</b><b data-os="mac">Show in Finder</b>. The default place is:</p>
+  <p data-os="lin">On Linux the Battle.net app runs inside Wine (through Lutris, Steam or Bottles), and its “Show in Explorer” opens Wine's own file browser. Open the folder in your normal file manager instead. Where it is depends on the launcher; the defaults are:</p>
+  <pre data-os="win"><code>C:\Program Files (x86)\World of Warcraft\</code></pre>
+  <pre data-os="mac"><code>/Applications/World of Warcraft/</code></pre>
+  <table data-os="lin">
+    <tr><th>Launcher</th><th>Game folder</th></tr>
+    <tr><td>Lutris</td><td><code>~/Games/battlenet/drive_c/Program Files (x86)/World of Warcraft/</code></td></tr>
+    <tr><td>Bottles</td><td><code>~/.local/share/bottles/bottles/&lt;bottle&gt;/drive_c/Program Files (x86)/World of Warcraft/</code><br>Flatpak: <code>~/.var/app/com.usebottles.bottles/data/bottles/bottles/&lt;bottle&gt;/drive_c/…</code></td></tr>
+    <tr><td>Steam (Battle.net added as a non-Steam game)</td><td><code>~/.local/share/Steam/steamapps/compatdata/&lt;number&gt;/pfx/drive_c/Program Files (x86)/World of Warcraft/</code></td></tr>
+  </table>
+  <p data-os="lin">If you installed it somewhere else, this finds it (open a terminal, paste, Enter):</p>
+  <pre data-os="lin"><code>find ~ -type d -name "World of Warcraft" -path "*drive_c*" 2&gt;/dev/null</code></pre>
+  <p data-os="lin"><code>~</code> is your home folder. Folders starting with a dot are hidden: press <kbd>Ctrl</kbd>+<kbd>H</kbd> in your file manager to show them.</p>
   <p>Every game version has its own folder in there. The one you copy <b>from</b> is the <i>source</i>, the one you copy <b>to</b> is the <i>target</i>.</p>
   <table>
     <tr><th>Folder</th><th>Game</th></tr>
@@ -87,11 +99,11 @@
     <tr><td><code>_anniversary_</code></td><td>Anniversary realms (TBC Anniversary)</td></tr>
     <tr><td><code>_classic_era_ptr_</code></td><td>Classic PTR — also used by the <b>Anniversary PTR</b></td></tr>
   </table>
-  <p>Not sure which folder is which? Each one has a small file <code>.flavor.info</code> that names the game<span class="mac"> (in Finder press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> to show hidden files)</span><span class="win"> (in Explorer: View → Show → Hidden items)</span>.</p>
+  <p>Not sure which folder is which? Each one has a small file <code>.flavor.info</code> that names the game<span data-os="mac"> (in Finder press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> to show hidden files)</span><span data-os="win"> (in Explorer: View → Show → Hidden items)</span><span data-os="lin"> (<kbd>Ctrl</kbd>+<kbd>H</kbd> shows hidden files)</span>.</p>
 
   <h3>2. What lives where</h3>
   <p>Inside a game folder, <code>Interface\AddOns</code> holds the addons and <code>WTF</code> holds the settings:</p>
-<pre class="win"><code>_anniversary_\
+<pre data-os="win"><code>_anniversary_\
   Interface\AddOns\                 ← the addons themselves
   WTF\Config.wtf                    ← graphics, sound, UI scale
   WTF\Account\&lt;ACCOUNT&gt;\            ← one folder per WoW account
@@ -105,7 +117,7 @@
           chat-cache.txt            ← chat windows and tabs
           config-cache.wtf          ← character options (camera, nameplates…)
           layout-local.txt          ← moved frames</code></pre>
-<pre class="mac"><code>_anniversary_/
+<pre data-os="mac lin"><code>_anniversary_/
   Interface/AddOns/                 ← the addons themselves
   WTF/Config.wtf                    ← graphics, sound, UI scale
   WTF/Account/&lt;ACCOUNT&gt;/            ← one folder per WoW account
@@ -142,12 +154,12 @@
   <ol>
     <li><b>Close both games.</b> Log in once on the target with each character, log out, close it.</li>
     <li><b>Backup:</b> in the target game folder, copy <code>WTF</code> and paste it next to it as <code>WTF-backup</code>.</li>
-    <li><b>Addons:</b> open the source <code>Interface/AddOns</code>, select everything (<kbd class="win">Ctrl</kbd><kbd class="mac">Cmd</kbd>+<kbd>A</kbd>), copy, open the target <code>Interface/AddOns</code>, paste. Choose <b class="win">Replace the files in the destination</b><b class="mac">Replace</b> when asked.
-      <span class="mac">Tip: Finder's “Replace” replaces whole folders, which is what you want for addons.</span></li>
+    <li><b>Addons:</b> open the source <code>Interface/AddOns</code>, select everything (<kbd data-os="win lin">Ctrl</kbd><kbd data-os="mac">Cmd</kbd>+<kbd>A</kbd>), copy, open the target <code>Interface/AddOns</code>, paste. Choose <b data-os="win">Replace the files in the destination</b><b data-os="mac">Replace</b><span data-os="lin"><b>Replace</b> for files and <b>Merge</b> for folders (tick “apply to all”; the words differ a little between file managers)</span> when asked.
+      <span data-os="mac">Tip: Finder's “Replace” replaces whole folders, which is what you want for addons.</span></li>
     <li><b>Account settings:</b> open the source <code>WTF/Account/&lt;ACCOUNT&gt;/SavedVariables</code>, select all, copy, and paste into the target <code>WTF/Account/&lt;ACCOUNT&gt;/SavedVariables</code>. Replace.</li>
     <li><b>Keybindings and general macros:</b> copy <code>bindings-cache.wtf</code> and <code>macros-cache.txt</code> from the source account folder into the target account folder. Replace.</li>
     <li><b>Character:</b> open the source <code>WTF/Account/&lt;ACCOUNT&gt;/&lt;Realm&gt;/&lt;Character&gt;</code>, select all, copy, and paste into the target's <code>…/&lt;Target realm&gt;/&lt;Character&gt;</code>. Replace. Repeat for each character.</li>
-    <li><b>Keep the server from overwriting it:</b> open the target <code>WTF/Config.wtf</code> in <span class="win">Notepad</span><span class="mac">TextEdit (Format → Make Plain Text)</span>, paste these lines at the end, save:
+    <li><b>Keep the server from overwriting it:</b> open the target <code>WTF/Config.wtf</code> in <span data-os="win">Notepad</span><span data-os="mac">TextEdit (Format → Make Plain Text)</span><span data-os="lin">any text editor (Text Editor, gedit, Kate)</span>, paste these lines at the end, save:
 <pre><code>SET synchronizeSettings "0"
 SET synchronizeConfig "0"
 SET synchronizeBindings "0"
@@ -182,7 +194,7 @@ SET synchronizeChatFrames "0"</code></pre>
       </details></li>
     <li><b>Source:</b> start the game, log in with the character, type <code>/abcopy save</code>. It answers “saved N slots”. Log out (that writes the file). Do this for each character.</li>
     <li><b>Close both games.</b> Copy the file
-      <code class="win">WTF\Account\&lt;ACCOUNT&gt;\&lt;Realm&gt;\&lt;Character&gt;\SavedVariables\ActionBarCopy.lua</code><code class="mac">WTF/Account/&lt;ACCOUNT&gt;/&lt;Realm&gt;/&lt;Character&gt;/SavedVariables/ActionBarCopy.lua</code>
+      <code data-os="win">WTF\Account\&lt;ACCOUNT&gt;\&lt;Realm&gt;\&lt;Character&gt;\SavedVariables\ActionBarCopy.lua</code><code data-os="mac lin">WTF/Account/&lt;ACCOUNT&gt;/&lt;Realm&gt;/&lt;Character&gt;/SavedVariables/ActionBarCopy.lua</code>
       from the source into the same place on the target (target account and realm folder).</li>
     <li><b>Target:</b> log in, out of combat type <code>/abcopy restore</code>. It reports e.g. <i>placed 78, emptied 1, failed 9</i> and lists the failures.</li>
   </ol>
@@ -234,8 +246,9 @@ SET synchronizeChatFrames "0"</code></pre>
   <p>Every file is copied byte for byte except the realm/character/GUID text it changes.</p>
 
   <h3>1. Install Python 3</h3>
-  <p class="win">From <a href="https://www.python.org/downloads/">python.org</a> (tick “Add python.exe to PATH”). Check in PowerShell: <code>py --version</code></p>
-  <p class="mac">Open Terminal and type <code>python3 --version</code>. If macOS offers to install the developer tools, accept.</p>
+  <p data-os="win">From <a href="https://www.python.org/downloads/">python.org</a> (tick “Add python.exe to PATH”). Check in PowerShell: <code>py --version</code></p>
+  <p data-os="mac">Open Terminal and type <code>python3 --version</code>. If macOS offers to install the developer tools, accept.</p>
+  <p data-os="lin">Most distributions have it already. Check in a terminal: <code>python3 --version</code>. If it's missing: <code>sudo apt install python3</code> (Ubuntu, Debian, Mint), <code>sudo dnf install python3</code> (Fedora) or <code>sudo pacman -S python</code> (Arch).</p>
 
   <h3>2. Collect the names</h3>
   <table>
@@ -252,7 +265,7 @@ SET synchronizeChatFrames "0"</code></pre>
 
   <h3>3. Run it</h3>
   <p>Close both games. Put <code>wtf-port.py</code> in your Downloads folder, then:</p>
-<pre class="win"><code>cd $HOME\Downloads
+<pre data-os="win"><code>cd $HOME\Downloads
 py wtf-port.py `
   --src "C:\Program Files (x86)\World of Warcraft\_anniversary_\WTF" `
   --dst "C:\Program Files (x86)\World of Warcraft\_classic_era_ptr_\WTF" `
@@ -260,7 +273,7 @@ py wtf-port.py `
   --src-realm "Thunderstrike" --dst-realm "Classic Anniversary PTR Realm" `
   --char "Mychar=Mychar,Mychars" --char "Myalt" `
   --skip TradeSkillMaster --config --dry-run</code></pre>
-<pre class="mac"><code>cd ~/Downloads
+<pre data-os="mac"><code>cd ~/Downloads
 python3 wtf-port.py \
   --src "/Applications/World of Warcraft/_anniversary_/WTF" \
   --dst "/Applications/World of Warcraft/_classic_era_ptr_/WTF" \
@@ -268,7 +281,16 @@ python3 wtf-port.py \
   --src-realm "Thunderstrike" --dst-realm "Classic Anniversary PTR Realm" \
   --char "Mychar=Mychar,Mychars" --char "Myalt" \
   --skip TradeSkillMaster --config --dry-run</code></pre>
-  <p>Read the list it prints. If it looks right, run the same command <b>without</b> <code>--dry-run</code>. <span class="win">If Windows refuses to write into <code>Program Files</code>, start PowerShell with “Run as administrator”.</span></p>
+<pre data-os="lin"><code>cd ~/Downloads
+WOW="$HOME/Games/battlenet/drive_c/Program Files (x86)/World of Warcraft"   # your game folder
+python3 wtf-port.py \
+  --src "$WOW/_anniversary_/WTF" \
+  --dst "$WOW/_classic_era_ptr_/WTF" \
+  --src-account MYACCOUNT --dst-account "123456789#2" \
+  --src-realm "Thunderstrike" --dst-realm "Classic Anniversary PTR Realm" \
+  --char "Mychar=Mychar,Mychars" --char "Myalt" \
+  --skip TradeSkillMaster --config --dry-run</code></pre>
+  <p>Read the list it prints. If it looks right, run the same command <b>without</b> <code>--dry-run</code>. <span data-os="win">If Windows refuses to write into <code>Program Files</code>, start PowerShell with “Run as administrator”.</span> <span data-os="lin">Don't use <code>sudo</code>: the Wine folder belongs to you, and files written as root would lock the game out of them.</span></p>
   <p>Then start the target game, check, and do <a href="#actionbars">ActionBarCopy</a> and <a href="#editmode">Edit Mode</a>. For a second character copy, also do the <a href="#twin">WeakAuras and OPie part</a>: names <i>inside</i> settings aren't changed.</p>
 
   <h3>Details and traps</h3>
@@ -299,12 +321,14 @@ python3 wtf-port.py \
   </details>
 
   <footer>
-    Tested in December 2026 from TBC Anniversary live to the Anniversary PTR, on macOS. The Windows paths and commands follow Blizzard's defaults and haven't been run on Windows. Not affiliated with Blizzard Entertainment.
+    Tested in December 2026 from TBC Anniversary live to the Anniversary PTR, on macOS. The Windows paths and commands follow Blizzard's defaults and haven't been run on Windows; the Linux paths are the usual Lutris, Bottles and Steam defaults and haven't been run on Linux either. Not affiliated with Blizzard Entertainment.
   </footer>
 </main>
 <script>
   // default OS from the browser, copy buttons, inline addon sources
-  if (/Mac/.test(navigator.platform || navigator.userAgent)) document.getElementById("os-mac").checked = true;
+  const ua = navigator.platform || navigator.userAgent;
+  if (/Mac/.test(ua)) document.getElementById("os-mac").checked = true;
+  else if (/Linux/.test(ua) && !/Android/.test(navigator.userAgent)) document.getElementById("os-lin").checked = true;
   document.querySelectorAll("code[data-src]").forEach(c => {
     fetch(c.dataset.src).then(r => r.ok ? r.text() : Promise.reject()).then(t => { c.textContent = t; })
       .catch(() => { c.textContent = "Couldn't load — use the link above."; });

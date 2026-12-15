@@ -8,7 +8,7 @@ Python 3.8+, standard library only. Works on Windows and macOS.
 Close BOTH game clients before running it. Log in once with every target
 character on the target client first, so its folders exist.
 
-Example (macOS; on Windows use py instead of python3 and C:\\... paths):
+Example (macOS or Linux; on Windows use py instead of python3 and C:\\... paths):
 
   python3 wtf-port.py \\
     --src "/Applications/World of Warcraft/_anniversary_/WTF" \\
