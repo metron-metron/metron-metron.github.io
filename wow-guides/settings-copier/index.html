@@ -44,7 +44,9 @@
     footer { margin-top: 4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); padding-top: 1rem; }
     .dl { display: inline-block; margin: .5rem 0 1rem; padding: .6rem 1.1rem; border-radius: 8px; background: var(--link); color: var(--bg); font-weight: 600; text-decoration: none; }
     .dl:hover { opacity: .9; }
-    .credit { color: var(--muted); font-size: .95rem; }
+    .byline { font-size: 1.25rem; margin: 0 0 1rem; color: var(--muted); }
+    .byline b { color: var(--fg); }
+    .credit { background: var(--panel); border-left: 3px solid var(--link); padding: .7rem 1rem; border-radius: 0 6px 6px 0; margin: 0 0 1.25rem; font-size: 1.05rem; }
     footer { margin-top: 4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); padding-top: 1rem; }
   </style>
 </head>
@@ -52,8 +54,9 @@
 <main>
   <a class="back" href="../">← Guides</a>
   <h1>WoW Settings Copier (Windows)</h1>
+  <p class="byline">by <b>Headbusta</b></p>
+  <div class="credit"><b>Headbusta wrote this tool.</b> This page only hosts it and explains how to use it. Version 1.1.0 adds a few small fixes by Metron, listed under CHANGES in the README.</div>
   <p class="lead">A double-click tool that copies your addons and settings to another WoW folder or character, for example from live to the PTR. It asks a few questions, makes a backup, and does the file work of the <a href="../copy-settings/">copy settings guide</a> for you, including renaming your addon profiles to the new realm.</p>
-  <p class="credit">Written by <b>Headbusta</b>. Version 1.1.0 includes a few fixes by Metron (listed under CHANGES in the README).</p>
 
   <a class="dl" href="WoW-Settings-Copier.zip" download>Download WoW-Settings-Copier.zip</a>
   <p>Inside: <code>Copy WoW Settings.bat</code> (the one you start), <code>Copy-WowSettings.ps1</code> (the tool itself, a plain text script — <a href="WoW-Settings-Copier/Copy-WowSettings.ps1">read it</a>), <code>README.txt</code> and the <code>ActionBarCopy</code> addon.</p>
