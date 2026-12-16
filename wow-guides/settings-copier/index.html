@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WoW Settings Copier (Windows)</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --link: #6d28d9;
+            --panel: #f5f5f4; --code: #f0efed; --warn: #92400e; --warnbg: #fef3c7; --ok: #166534; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --link: #c4b5fd;
+            --panel: #292524; --code: #0c0a09; --warn: #fcd34d; --warnbg: #422006; --ok: #86efac; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, sans-serif; }
+    main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1rem 5rem; }
+    a { color: var(--link); }
+    h1 { font-size: 1.7rem; line-height: 1.25; margin: .5rem 0 .5rem; }
+    h2 { font-size: 1.35rem; margin: 3rem 0 .25rem; padding-top: 1rem; border-top: 2px solid var(--line); }
+    h3 { font-size: 1.05rem; margin: 2rem 0 .25rem; }
+    .lead { color: var(--muted); margin: 0 0 1.25rem; }
+    .back { font-size: .9rem; text-decoration: none; }
+    code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code); padding: .1em .3em; border-radius: 4px; word-break: break-word; }
+    pre { position: relative; background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; margin: .5rem 0 1rem; }
+    pre code { background: none; padding: 0; font-size: .85rem; word-break: normal; white-space: pre; }
+    button.copy { position: absolute; top: .4rem; right: .4rem; font: 12px system-ui, sans-serif; padding: .2rem .55rem; border: 1px solid var(--line);
+                  border-radius: 5px; background: var(--bg); color: var(--fg); cursor: pointer; }
+    button.copy:hover { border-color: var(--link); }
+    ol, ul { padding-left: 1.4rem; }
+    li { margin: .35rem 0; }
+    table { border-collapse: collapse; width: 100%; margin: .75rem 0 1rem; font-size: .93rem; }
+    th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: .45rem .5rem .45rem 0; }
+    th { font-weight: 600; }
+    .note { background: var(--panel); border-left: 3px solid var(--link); padding: .6rem .9rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+    .warn { background: var(--warnbg); border-left: 3px solid var(--warn); padding: .6rem .9rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+    .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; margin: 1.5rem 0; }
+    .levels a { display: block; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--fg); background: var(--panel); }
+    .levels a:hover { border-color: var(--link); }
+    .levels b { display: block; color: var(--link); }
+    .levels span { font-size: .9rem; color: var(--muted); }
+    .tag { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+    details { border: 1px solid var(--line); border-radius: 8px; padding: .5rem .9rem; margin: .75rem 0; }
+    details > summary { cursor: pointer; font-weight: 600; }
+    details[open] > summary { margin-bottom: .5rem; }
+    .ok { color: var(--ok); font-weight: 600; }
+    footer { margin-top: 4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+    .dl { display: inline-block; margin: .5rem 0 1rem; padding: .6rem 1.1rem; border-radius: 8px; background: var(--link); color: var(--bg); font-weight: 600; text-decoration: none; }
+    .dl:hover { opacity: .9; }
+    .credit { color: var(--muted); font-size: .95rem; }
+    footer { margin-top: 4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Guides</a>
+  <h1>WoW Settings Copier (Windows)</h1>
+  <p class="lead">A double-click tool that copies your addons and settings to another WoW folder or character, for example from live to the PTR. It asks a few questions, makes a backup, and does the file work of the <a href="../copy-settings/">copy settings guide</a> for you, including renaming your addon profiles to the new realm.</p>
+  <p class="credit">Written by <b>Headbusta</b>. Version 1.1.0 includes a few fixes by Metron (listed under CHANGES in the README).</p>
+
+  <a class="dl" href="WoW-Settings-Copier.zip" download>Download WoW-Settings-Copier.zip</a>
+  <p>Inside: <code>Copy WoW Settings.bat</code> (the one you start), <code>Copy-WowSettings.ps1</code> (the tool itself, a plain text script — <a href="WoW-Settings-Copier/Copy-WowSettings.ps1">read it</a>), <code>README.txt</code> and the <code>ActionBarCopy</code> addon.</p>
+
+  <div class="warn"><b>Windows 10 or 11 only.</b> On macOS or Linux use <a href="../copy-settings/#beginner">Level 1</a> or the <a href="../copy-settings/#expert">Level 3 script</a> of the guide instead.</div>
+
+  <h2 id="before">1. Before you run it</h2>
+  <ol>
+    <li><b>On the character you copy from</b> (live): put the <code>ActionBarCopy</code> folder from the zip into <code>Interface\AddOns</code>, log in, type <code>/abcopy save</code>, then log out. That writes down your action bars, which the tool then carries over. Details: <a href="../copy-settings/#actionbars">ActionBarCopy</a>.</li>
+    <li>While you're logged in there: <b>Esc → Edit Mode → Share → Copy to Clipboard</b> and paste it into a text file. That's your chat window size and frame positions, which no file can carry (<a href="../copy-settings/#editmode">why</a>).</li>
+    <li><b>In the game you copy to</b> (e.g. the PTR): log in once with <b>every</b> character you want to fill, then log out. That creates their folders.</li>
+    <li><b>Close the game completely.</b> The tool waits until it is closed.</li>
+  </ol>
+
+  <h2 id="run">2. Run it</h2>
+  <ol>
+    <li>Unzip the download anywhere, for example to your Desktop.</li>
+    <li>Double-click <code>Copy WoW Settings.bat</code>. If Windows says “Windows protected your PC”, click <b>More info → Run anyway</b> (it does that for every script that isn't signed).</li>
+    <li>Answer the questions. <b>Enter</b> takes the suggested answer:
+      <table>
+        <tr><th>It asks</th><th>Answer</th></tr>
+        <tr><td>What do you want to do?</td><td><b>1</b> — copy addons and settings</td></tr>
+        <tr><td>Which game do you want to copy FROM / TO?</td><td>The numbers of e.g. <i>Classic Anniversary [_anniversary_]</i> and <i>Classic Era / Anniversary PTR [_classic_era_ptr_]</i></td></tr>
+        <tr><td>Which account folder…?</td><td>Only asked if there are several. On live it's usually your account name, on the PTR a number like <code>123456789#2</code>.</td></tr>
+        <tr><td>Characters you can copy FROM</td><td>Their numbers separated by commas, e.g. <code>3,7</code></td></tr>
+        <tr><td>Copy Mychar (Thunderstrike) to which character?</td><td>Enter = the one with the same name. For a second copy on the PTR (<i>Mychar</i> and <i>Mychars</i>) type both numbers, e.g. <code>4,5</code>. <code>0</code> skips.</td></tr>
+        <tr><td>Copy your addons too?</td><td><b>Y</b> when copying to another game folder (the replaced addons go into the backup)</td></tr>
+        <tr><td>Addons to leave out</td><td>On a PTR: <code>TradeSkillMaster</code>. Otherwise Enter.</td></tr>
+        <tr><td>Also copy graphics, sound and UI scale?</td><td>Your choice (default no)</td></tr>
+        <tr><td>Start?</td><td>Read the summary, then <b>Y</b></td></tr>
+      </table></li>
+    <li>Wait for <b>Done!</b> and keep the window open: it lists what's left to do in the game.</li>
+  </ol>
+  <p>If it says it needs administrator rights (games under <code>Program Files</code>), answer <b>Y</b> and carry on in the new window.</p>
+
+  <h2 id="after">3. In the game</h2>
+  <ol>
+    <li>Log in with each copied character. On the character screen click <b>AddOns</b> and check the right ones are ticked.</li>
+    <li>Type <code>/abcopy restore</code> (out of combat). Items you don't carry yet go on the buttons by themselves once they're in your bags.</li>
+    <li><b>Esc → Edit Mode →</b> layout dropdown <b>→ Import</b>, paste the text from step 1.2, <b>Import</b>, then <b>Save</b>.</li>
+    <li>An addon looks reset? Open its options → <b>Profiles</b> and pick your old profile or use <b>Copy From</b>.</li>
+    <li>For a second copy (<i>Mychars</i>): WeakAuras and OPie rings that load only for one name need the new name added — see <a href="../copy-settings/#twin">second copy</a>.</li>
+  </ol>
+
+  <h2 id="undo">Undo</h2>
+  <p>Every run first backs up the target's <code>WTF</code> folder (and any addon it replaces) into <code>SettingsCopier-Backups\&lt;date and time&gt;</code> inside that game folder. To go back: start the tool again and choose <b>2) Undo an earlier copy</b>. Undo deletes nothing — what it replaces is moved into the backup too.</p>
+
+  <h2 id="more">Good to know</h2>
+  <ul>
+    <li><b>Try it first without changing anything:</b> open PowerShell in the unzipped folder and run<pre><code>powershell -ExecutionPolicy Bypass -File .\Copy-WowSettings.ps1 -DryRun</code></pre>It asks the same questions and only shows what it would do.</li>
+    <li><b>Main to alt on the same account</b> works too. The alt gets the main's addon profiles, keybindings, macros and chat; what belongs to the alt itself stays — its bags and bank in bag addons, lockouts, quest and guide progress.</li>
+    <li>It turns off the server sync of keybindings, macros, options and chat for the target (five <code>synchronize…</code> lines in <code>WTF\Config.wtf</code>) so the copy isn't overwritten at login. Delete those lines to turn sync back on.</li>
+    <li>Some raid and loot addons key characters by an internal ID; their data for the copy starts fresh and fills itself again.</li>
+    <li>Every option can be given on the command line (for scripts): <code>Get-Help .\Copy-WowSettings.ps1 -Full</code>.</li>
+  </ul>
+
+  <footer>
+    WoW Settings Copier by Headbusta, fixes in 1.1.0 by Metron. The 1.1.0 changes were checked on macOS against a copy of its settings converter run on real addon files; the tool itself hasn't been run on Windows since those changes. Not affiliated with Blizzard Entertainment.
+  </footer>
+</main>
+<script>
+  document.querySelectorAll("code[data-src]").forEach(c => {
+    fetch(c.dataset.src).then(r => r.ok ? r.text() : Promise.reject()).then(t => { c.textContent = t; })
+      .catch(() => { c.textContent = "Couldn't load — use the link above."; });
+  });
+  document.querySelectorAll("pre").forEach(pre => {
+    const b = document.createElement("button");
+    b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+    b.addEventListener("click", () => {
+      navigator.clipboard.writeText(pre.querySelector("code").textContent).then(() => {
+        b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 1500);
+      });
+    });
+    pre.appendChild(b);
+  });
+</script>
+</body>
+</html>
