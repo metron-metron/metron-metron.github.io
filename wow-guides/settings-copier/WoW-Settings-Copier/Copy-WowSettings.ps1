@@ -1096,10 +1096,10 @@ function Invoke-Copy($Installs) {
     Write-Note '3. If an addon looks reset (or, on the same account, still has the old settings): open its options >'
     Write-Note '   Profiles, and pick "<name> - <old realm>" or use Copy From.'
     if ($abcTargets.Count) {
-        Write-Note ('4. Action bars: on ' + (($abcTargets | Select-Object -Unique) -join ', ') + ', type /abcopy restore (out of combat).')
+        Write-Note ('4. Action bars: on ' + (($abcTargets | Select-Object -Unique) -join ', ') + ', type /abcopy restore (out of combat; with dual spec, in each spec).')
     } else {
         Write-Note '4. Action bars are kept on the game server, not in files. To copy them, use the ActionBarCopy addon'
-        Write-Note "   ($($GuideUrl)#actionbars): /abcopy save on the old character before copying."
+        Write-Note "   ($($GuideUrl)#actionbars): /abcopy save on the old character (in each spec) before copying."
     }
     Write-Note '5. Frame positions (Edit Mode): old character Esc > Edit Mode > Share > Copy to Clipboard;'
     Write-Note '   new character Esc > Edit Mode > Import, then Save.'

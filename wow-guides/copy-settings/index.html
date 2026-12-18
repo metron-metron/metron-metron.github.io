@@ -194,11 +194,11 @@ SET synchronizeChatFrames "0"</code></pre>
         <p><code>ActionBarCopy.lua</code> — <a href="ActionBarCopy/ActionBarCopy.lua">open</a></p>
         <pre><code data-src="ActionBarCopy/ActionBarCopy.lua">Loading…</code></pre>
       </details></li>
-    <li><b>Source:</b> start the game, log in with the character, type <code>/abcopy save</code>. It answers “saved N slots”. Log out (that writes the file). Do this for each character.</li>
+    <li><b>Source:</b> start the game, log in with the character, type <code>/abcopy save</code>. It answers “saved N slots for spec 1”. <b>With dual spec</b>, each spec has its own bars: switch to your other spec and type <code>/abcopy save</code> again. Log out (that writes the file). Do this for each character.</li>
     <li><b>Close both games.</b> Copy the file
       <code data-os="win">WTF\Account\&lt;ACCOUNT&gt;\&lt;Realm&gt;\&lt;Character&gt;\SavedVariables\ActionBarCopy.lua</code><code data-os="mac lin">WTF/Account/&lt;ACCOUNT&gt;/&lt;Realm&gt;/&lt;Character&gt;/SavedVariables/ActionBarCopy.lua</code>
       from the source into the same place on the target (target account and realm folder).</li>
-    <li><b>Target:</b> log in, out of combat type <code>/abcopy restore</code>. It reports e.g. <i>placed 78, emptied 1, failed 9</i> and lists the failures.</li>
+    <li><b>Target:</b> log in, out of combat type <code>/abcopy restore</code>. It reports e.g. <i>spec 1: placed 78, emptied 1, failed 9</i> and lists the failures. With dual spec, switch spec and type <code>/abcopy restore</code> again.</li>
   </ol>
   <ul>
     <li><b>Items failed?</b> The game only puts an item on a button when you have it in your bags. ActionBarCopy remembers those buttons and fills them by itself as soon as the item lands in your bags.</li>

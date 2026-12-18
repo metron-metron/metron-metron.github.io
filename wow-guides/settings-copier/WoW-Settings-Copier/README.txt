@@ -28,8 +28,8 @@ WHAT YOU STILL DO IN THE GAME
 -----------------------------
 - Action bars: the server keeps them, not your files. Use the ActionBarCopy
   addon (included in the download, and in the guide under "Level 2"):
-  /abcopy save on the old character BEFORE you run this tool, then
-  /abcopy restore on the new one.
+  /abcopy save on the old character BEFORE you run this tool (with dual
+  spec: in each spec), then /abcopy restore on the new one (in each spec).
 - Edit Mode layout: Esc > Edit Mode > Share > Copy to Clipboard on the old
   character, then Esc > Edit Mode > Import on the new one, and Save.
 - WeakAuras or OPie rings set to load for one character name: add the new
